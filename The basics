@@ -1,0 +1,477 @@
+# 📘 GitHub & Git: A Practical Guide for the Analytics Team
+
+**Team:** Strategy & Analytics
+**Author:** Julio
+**Last Updated:** February 2026
+
+---
+
+## Table of Contents
+
+1. [What Is Git & GitHub?](#1-what-is-git--github)
+2. [Requesting Access](#2-requesting-access)
+3. [Basic Git Commands](#3-basic-git-commands)
+4. [Pushing Code for the First Time](#4-pushing-code-for-the-first-time)
+5. [Pushing Updates to an Existing Repo](#5-pushing-updates-to-an-existing-repo)
+6. [Clone vs. Fork — What's the Difference?](#6-clone-vs-fork--whats-the-difference)
+7. [How to Clone a Repository](#7-how-to-clone-a-repository)
+8. [How to Fork a Repository](#8-how-to-fork-a-repository)
+9. [Going Back to a Previous Version](#9-going-back-to-a-previous-version)
+10. [What Is a README File?](#10-what-is-a-readme-file)
+11. [Using Copilot Chat to Review Code & Generate a README](#11-using-copilot-chat-to-review-code--generate-a-readme)
+12. [Adding Collaborators](#12-adding-collaborators)
+13. [Things to Be Aware Of](#13-things-to-be-aware-of)
+14. [Tips for Analytics Teams](#14-tips-for-analytics-teams)
+
+---
+
+## 1. What Is Git & GitHub?
+
+**Git** is a version control system that tracks changes to files over time. Think of it like Microsoft Word's "Track Changes" — but for code. It lets you see who changed what, when, and why, and roll back to any previous state if something breaks.
+
+**GitHub** is a cloud platform that hosts Git repositories (your code folders). It acts as a shared central location where the team can store, review, and collaborate on code — whether that's SQL queries, Python scripts, or entire reporting pipelines.
+
+> 💡 **Why should Analytics care?**
+> - No more `report_v2_FINAL_JJ_revised.py` — the repo *is* the version history.
+> - Share scripts and queries with teammates without emailing attachments.
+> - Collaborate on reports that pull from shared code; one person updates, everyone benefits.
+> - Audit trail: you can always see what changed between last week's model and this week's.
+
+---
+
+## 2. Requesting Access
+
+> ⏳ **Placeholder — Access Request Process**
+>
+> The access request process will be documented here once finalized. In the meantime, reach out to **[Team Lead / IT Contact]** to request access to the organization's GitHub.
+>
+> - Submit request via: **[Ticketing system / email / form link TBD]**
+> - Expected turnaround: **[X business days]**
+> - Access level granted: **[Read / Write / Admin — determined by role]**
+
+Once access is granted, you will receive an invitation email from GitHub. **Accept the invitation before the link expires (typically within 7 days).**
+
+---
+
+## 3. Basic Git Commands
+
+Run these commands in your terminal — Command Prompt, PowerShell, Git Bash, or VS Code's integrated terminal.
+
+| Command | What It Does |
+|---|---|
+| `git status` | Shows which files have changed and what's staged. Run this first to see where you are. |
+| `git add <file>` | Stages a specific file. Use `git add .` to stage all changed files at once. |
+| `git commit -m "message"` | Saves a snapshot of staged changes with a descriptive message. |
+| `git push` | Sends your committed changes up to GitHub. |
+| `git pull` | Downloads the latest changes from GitHub to your machine. Run before you start working. |
+| `git log --oneline` | Shows a compact commit history. Press **q** to exit. |
+| `git diff` | Shows exactly what changed line-by-line since the last commit. |
+| `git branch` | Lists all branches. The current branch has a `*` next to it. |
+| `git checkout -b <name>` | Creates a new branch and switches to it immediately. |
+| `git clone <url>` | Downloads a full copy of a remote repository to your machine. |
+
+---
+
+## 4. Pushing Code for the First Time
+
+If a repository has already been created on GitHub and you need to push your local files into it for the first time:
+
+**Step 1 — Navigate to your project folder**
+```bash
+cd C:\Users\YourName\Documents\my-project
+```
+
+**Step 2 — Initialize Git** *(only needed once per project)*
+```bash
+git init
+```
+
+**Step 3 — Connect your folder to the GitHub repo**
+```bash
+git remote add origin https://github.com/your-org/your-repo.git
+```
+
+**Step 4 — Stage all your files**
+```bash
+git add .
+```
+
+**Step 5 — Create your first commit**
+```bash
+git commit -m "Initial commit: add impound analysis scripts"
+```
+
+**Step 6 — Push to GitHub**
+The `-u` flag sets the default upstream so future pushes only need `git push`.
+```bash
+git push -u origin main
+```
+
+> ✅ **Done!** Refresh the GitHub repository page in your browser — your files should now appear there.
+
+---
+
+## 5. Pushing Updates to an Existing Repo
+
+Once the repo is set up, this is the standard workflow you'll use every time you make changes.
+
+> 💡 **The Golden Rule: Always pull before you push.**
+> Run `git pull` before you start working to get the latest version and avoid merge conflicts with teammates' changes.
+
+**Step 1 — Pull the latest changes**
+```bash
+git pull
+```
+
+**Step 2 — Make your changes** in your editor.
+
+**Step 3 — Check what changed**
+```bash
+git status
+```
+
+**Step 4 — Stage your changes**
+```bash
+# Stage a specific file
+git add analysis/impound_report.py
+
+# Or stage everything that changed
+git add .
+```
+
+**Step 5 — Commit with a meaningful message**
+```bash
+git commit -m "Update: add YTD filter to impound charge-off query"
+```
+
+**Step 6 — Push to GitHub**
+```bash
+git push
+```
+
+---
+
+## 6. Clone vs. Fork — What's the Difference?
+
+This is one of the most common points of confusion.
+
+### Clone
+Creates a **local copy** of a repository on your machine. You're still working within the **same repository** on GitHub — changes you push go directly back to the original repo.
+
+**Use when:** You're a collaborator on a project and need to work locally on shared code.
+
+### Fork
+Creates a **personal copy** of someone else's repository under your own GitHub account. The two repos are independent — changes you make don't affect the original unless you submit a pull request.
+
+**Use when:** You want to experiment with or build on code without affecting the original project.
+
+| | Clone | Fork |
+|---|---|---|
+| **Where changes live** | Same shared GitHub repo | Your personal copy on GitHub |
+| **Requires repo access?** | Yes (read access minimum) | No (works on any public repo) |
+| **Typical use** | Team collaboration on shared code | Experimentation, big refactors |
+| **Analytics example** | Pulling the shared reporting repo to your laptop | Trying a major overhaul without breaking the main repo |
+
+---
+
+## 7. How to Clone a Repository
+
+1. Go to the repository on GitHub and click the green **"Code"** button. Copy the HTTPS URL.
+
+2. Open your terminal, navigate to where you want the folder, and run:
+```bash
+git clone https://github.com/your-org/your-repo.git
+```
+This creates a new folder named after the repo in your current directory.
+
+3. Navigate into the folder and start working:
+```bash
+cd your-repo
+```
+
+---
+
+## 8. How to Fork a Repository
+
+1. Navigate to the repository you want to fork on GitHub.
+
+2. Click the **"Fork"** button in the top-right corner. GitHub creates a copy under your account (e.g., `your-username/repo-name`).
+
+3. Clone your fork to your local machine:
+```bash
+git clone https://github.com/YOUR-USERNAME/repo-name.git
+```
+
+> 💡 **Analytics use case:** If you want to make major structural changes to a shared reporting script — like overhauling the entire RIE categorization logic — fork the repo, make and test your changes, then submit a **Pull Request** for the team to review before merging into the main branch.
+
+---
+
+## 9. Going Back to a Previous Version
+
+One of Git's most powerful features is the ability to travel back in time.
+
+### First — View the History
+
+```bash
+# See all commits in compact format (press q to exit)
+git log --oneline
+```
+
+Each line shows a short commit hash (like `a3f9c12`) and the commit message.
+
+---
+
+### Option A — Temporarily View an Old Version *(Safe)*
+
+Checks out an old version without losing your current work. Great for comparing or investigating.
+
+```bash
+# Replace a3f9c12 with your target commit hash
+git checkout a3f9c12
+
+# Return to the latest version when done
+git checkout main
+```
+
+---
+
+### Option B — Undo the Last Commit *(Keep Your Changes)*
+
+Undoes the commit but keeps your file changes staged. Useful if you committed too early.
+
+```bash
+git reset --soft HEAD~1
+```
+
+---
+
+### Option C — Reverse a Past Commit *(Recommended for Shared Repos)*
+
+The safest approach. Doesn't rewrite history — instead adds a new commit that reverses the changes.
+
+```bash
+git revert a3f9c12
+```
+
+> ⚠️ **Caution:** Avoid `git reset --hard` on shared repos. It permanently deletes uncommitted changes and rewrites history, which can cause serious problems for teammates. When in doubt, use `git revert`.
+
+---
+
+## 10. What Is a README File?
+
+A **`README.md`** is a markdown file that lives at the root of your repository. GitHub automatically renders it as a formatted page — making it the "front door" of your project.
+
+A good README should include:
+
+- **Project title and description** — what does this repo do?
+- **How to set it up** — dependencies, environment requirements
+- **How to run it** — specific commands or steps
+- **Folder/file structure** — a brief overview of what's where
+- **Author and last updated date**
+- **Notes on data sources** — especially important for compliance in financial services
+
+> ✅ **Analytics tip:** For SQL or Python reporting scripts, your README should describe what business question the code answers, what tables it reads from, and any key assumptions or filters applied. This is invaluable when handing off work or revisiting a project months later.
+
+---
+
+## 11. Using Copilot Chat to Review Code & Generate a README
+
+If your organization has GitHub Copilot enabled, you can use Copilot Chat directly in VS Code to analyze your code and auto-draft a README.
+
+Open Copilot Chat with `Ctrl+Shift+I` in VS Code.
+
+### Code Review Prompt
+
+```
+Review this file for any bugs, potential errors, or inefficiencies. 
+Explain what the code does step by step, identify any issues, 
+and suggest improvements with explanations.
+```
+
+### README Generation Prompt
+
+```
+Based on this code, generate a professional README.md file. Include:
+- A project title and description
+- What business question this solves
+- Required dependencies
+- Step-by-step instructions for running the script
+- An explanation of key inputs and outputs
+- A note about the data sources used
+
+Format it as proper markdown.
+```
+
+Copy the output, create a new file named `README.md` at the root of your project, paste the content in, and commit it to your repo.
+
+> ⚠️ **Always review Copilot output.** Copilot can make mistakes around business-specific logic, column names, or compliance-relevant details. Treat it as a first draft, not a final product.
+
+---
+
+## 12. Adding Collaborators
+
+If you own or have admin access to a repository, you can invite teammates directly.
+
+1. Navigate to the repository on GitHub and click **Settings** (gear icon).
+2. In the left sidebar, click **Collaborators** under "Access".
+3. Click **"Add people"** and search by GitHub username or email.
+4. Choose an appropriate permission level:
+   - **Read** — can view and clone, cannot push
+   - **Write** — can push changes directly
+   - **Admin** — full control including settings and deleting the repo
+5. The invitee receives an email invitation they must accept before gaining access.
+
+---
+
+## 13. Things to Be Aware Of
+
+### ❗ 30-Day Inactivity Policy
+
+> GitHub access for org members may be automatically revoked after **30 days of inactivity**. If you lose access, you'll need to re-request it through the standard process. Make a habit of at least pulling or viewing a repo periodically to maintain active status.
+
+---
+
+### 🔒 Never Commit Sensitive Data
+
+> Never commit files containing:
+> - Passwords or API keys
+> - Customer PII (names, SSNs, account numbers)
+> - Internal connection strings or database credentials
+> - Non-public financial data
+>
+> If sensitive data is accidentally committed, it persists in the commit history even after the file is deleted. **Contact IT Security immediately if this occurs.** Use a `.gitignore` file to prevent accidental commits of sensitive files.
+
+---
+
+### 📝 Write Meaningful Commit Messages
+
+Avoid vague messages like *"fix"*, *"update"*, or *"changes"*. Good commit messages tell the story of the change.
+
+| ❌ Bad | ✅ Good |
+|---|---|
+| `fix` | `Fix: null values in impound outer join causing row count mismatch` |
+| `update` | `Update: add YTD filter to charge-off query` |
+| `changes` | `Refactor: replace hardcoded lien date with dynamic 12-month rolling window` |
+
+---
+
+### 🌿 Use Branches for Big Changes
+
+Before making major changes to a shared repo, create a new branch. This keeps `main` stable while you work.
+
+```bash
+# Create a branch for your feature or fix
+git checkout -b feature/rie-category-mapping
+
+# Make your changes, commit, then push the branch
+git push -u origin feature/rie-category-mapping
+```
+
+Then open a **Pull Request** on GitHub to merge it into `main` once reviewed.
+
+---
+
+### ⚡ Merge Conflicts
+
+If two people edit the same line of the same file, Git can't automatically decide which version to keep — this is a **merge conflict**. Git marks the conflicting sections in the file and you'll need to manually resolve them, then commit the result. VS Code has a built-in merge conflict editor that makes this much easier.
+
+---
+
+### 📧 Invitation Links Expire
+
+Collaborator invitation emails expire after **7 days**. If a teammate misses the invite, re-send it from the repository's **Settings > Collaborators** page.
+
+---
+
+### 🗑️ Deleted Repos Are Permanent
+
+Deleting a repository on GitHub is permanent and typically unrecoverable unless you have a local clone. Grant Admin access sparingly.
+
+---
+
+## 14. Tips for Analytics Teams
+
+### Recommended Repo Structure
+
+```
+my-project/
+├── README.md           ← always include this
+├── .gitignore          ← always include this
+├── data/               ← sample or mock data ONLY, never real customer data
+├── sql/                ← .sql query files
+├── notebooks/          ← Jupyter notebooks
+├── scripts/            ← Python scripts
+└── output/             ← charts, reports (add to .gitignore)
+```
+
+---
+
+### The .gitignore File
+
+Create a `.gitignore` file in the root of your project to prevent committing files that shouldn't be tracked. This is especially important for preventing accidental data commits.
+
+```gitignore
+# Data files — never commit real data
+*.csv
+*.xlsx
+*.parquet
+
+# Environment & credentials
+*.env
+*.pem
+
+# Python artifacts
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.log
+
+# Output folders
+output/
+reports/
+```
+
+---
+
+### VS Code Integration
+
+VS Code has built-in Git support. The **Source Control** panel (branch icon on the left sidebar) lets you stage, commit, and push without typing terminal commands. Great starting point for those new to the command line.
+
+---
+
+### GitHub Desktop
+
+If the command line feels intimidating, **GitHub Desktop** is a free visual app that handles all common Git operations through a simple interface. A great way to build familiarity before moving to the terminal.
+
+🔗 Download at [desktop.github.com](https://desktop.github.com)
+
+---
+
+### Pull Requests as a Review Tool
+
+Even in a small team, Pull Requests are a powerful practice. Before merging code into `main`, open a PR and tag a teammate to review. This creates a lightweight code review process and catches mistakes before they affect production reports or shared pipelines.
+
+---
+
+### Commit Early, Commit Often
+
+Don't wait until a feature is completely "done" to commit. Small, frequent commits are easier to review, easier to revert if something breaks, and provide a clearer history of how your work evolved. Think of commits like saving in a video game — frequent saves mean you never lose much progress.
+
+---
+
+## ✅ Quick Start Checklist
+
+- [ ] Request GitHub access via [placeholder process]
+- [ ] Install Git: [git-scm.com/downloads](https://git-scm.com/downloads)
+- [ ] *(Optional)* Install GitHub Desktop: [desktop.github.com](https://desktop.github.com)
+- [ ] Configure your identity:
+  ```bash
+  git config --global user.name "Your Name"
+  git config --global user.email "you@company.com"
+  ```
+- [ ] Clone the team repo and run your first `git pull`
+- [ ] Create a test branch, make a small change, and open your first Pull Request
+
+---
+
+*Strategy & Analytics · GitHub & Git Training Guide · Last updated February 2026*
